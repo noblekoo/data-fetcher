@@ -6,6 +6,8 @@
 #include <stdatomic.h>
 #include <pthread.h>
 
+extern atomic_int disconnect;
+
 /*
  * Synchronization between CQ thread and post thread.
  * Semaphore is used if this macro is undefined.

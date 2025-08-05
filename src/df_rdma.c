@@ -151,6 +151,7 @@ static int cma_event_handler(struct rdma_cm_id *cma_id,
 		log_info("Data Fetcher %s got CLIENT DISCONNECTED event.",
 				cb->server ? "server" : "client", cb);
 		cb->state = DISCONNECTED;
+		atomic_exchange(&disconnect, 1);
 		sem_post(&cb->sem);
 		break;
 
@@ -863,7 +864,7 @@ static int bind_client(struct rdma_ch_cb *cb)
 
 	sem_wait(&cb->sem);
 	if (cb->state != ROUTE_RESOLVED) {
-		fprintf(stderr, "waiting for addr/route resolution state %d\n",
+		fprintf(stderr, "df-rdma.c waiting for addr/route resolution state %d\n",
 			cb->state);
 		return -1;
 	}
