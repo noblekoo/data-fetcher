@@ -86,15 +86,15 @@ char *fetch_data(struct data_fetcher_ctx *df_ctx, int buf_id, uint32_t length)
 
 void destroy_df_server(struct data_fetcher_ctx *df_ctx)
 {
-	if (df_ctx->transport == DF_TRANSPORT_RDMA) {
-		df_destroy_rdma_server(df_ctx->ch_cb);
-	} else { // DF_TRANSPORT_SHM
-		struct shm_ch_cb *shm_cb = df_ctx->shm_cb;
-		df_destroy_shm_ch(df_ctx->shm_cb);
-		shm_unlink(shm_cb->shm_name); // Server should remove the shared memory
-	}
+	// if (df_ctx->transport == DF_TRANSPORT_RDMA) {
+	// 	df_destroy_rdma_server(df_ctx->ch_cb);
+	// } else { // DF_TRANSPORT_SHM
+	// 	struct shm_ch_cb *shm_cb = df_ctx->shm_cb;
+	// 	df_destroy_shm_ch(df_ctx->shm_cb);
+	// 	shm_unlink(shm_cb->shm_name); // Server should remove the shared memory
+	// }
 
-	free(df_ctx);
+	// free(df_ctx);
 }
 
 int init_df_server_shm(const char *shm_name, uint64_t databuf_size, int databuf_cnt,

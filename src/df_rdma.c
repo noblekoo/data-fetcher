@@ -82,6 +82,9 @@ static void set_remote_mr_info(struct rdma_ch_cb *cb,
 		db_ctx->rdma_sq_wr.wr.rdma.rkey = r_rkey;
 		db_ctx->rdma_sq_wr.wr.rdma.remote_addr = r_addr;
 
+		// printf("buf_ctxs[%d] remote_rkey=0x%x remote_addr=0x%lx\n", i,
+		// 	  r_rkey, r_addr);
+
 		log_debug("buf_ctxs[%d] remote_rkey=0x%x remote_addr=0x%lx", i,
 			  r_rkey, r_addr);
 	}
@@ -151,7 +154,8 @@ static int cma_event_handler(struct rdma_cm_id *cma_id,
 		log_info("Data Fetcher %s got CLIENT DISCONNECTED event.",
 				cb->server ? "server" : "client", cb);
 		cb->state = DISCONNECTED;
-		atomic_exchange(&disconnect, 1);
+		// KOO: This is not used on host side
+		//atomic_exchange(&disconnect, 1);
 		sem_post(&cb->sem);
 		break;
 
@@ -387,6 +391,7 @@ static int alloc_rdma_buffers(struct rdma_ch_cb *cb)
 	for (i = 0; i < cb->databuf_cnt; i++) {
 		db_ctx = &cb->buf_ctxs[i];
 		db_ctx->rdma_buf = buf + cb->databuf_size * i;
+		db_ctx->rdma_mr  = NULL;
 
 		log_debug("Allocated buf_ctxs[%d]->rdma_buf=0x%lx", i,
 			  db_ctx->rdma_buf);
